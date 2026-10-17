@@ -1,0 +1,5 @@
+# Changelog
+
+## 0.1.0 (2026-10-17)
+
+- First release: passkey registration and login (`register.options` / `register.verify`, `login.options` / `login.verify`), users and passkeys (`users.*`, `credentials.*`), recovery tokens (`recovery.start`), the app settings, audit log and stats (`apps.*`), and webhook verification (`verifyWebhook`, `Webhook`).
