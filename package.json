@@ -1,6 +1,6 @@
 {
   "name": "sealgate-server",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Server SDK for SealGate: passkey registration and login, users and passkeys, recovery, audit log and stats, and webhook verification.",
   "keywords": [
     "sealgate",
@@ -13,7 +13,7 @@
   ],
   "license": "MIT",
   "author": "SHANNON LIMITED LIABILITY COMPANY",
-  "homepage": "https://sealgate.jp/docs",
+  "homepage": "https://sealgate.jp/en/docs",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shannonllc/sealgate-node.git"
@@ -59,9 +59,9 @@
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "@vitest/coverage-istanbul": "^4.1.11",
+    "@vitest/coverage-istanbul": "^4.1.12",
     "tsup": "^8.5.1",
     "typescript": "^5.9.0",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   }
 }

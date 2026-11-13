@@ -1,4 +1,4 @@
-// Inputs and results of /v1 (as in the API reference at https://sealgate.jp/docs). Times are ISO 8601 strings.
+// Inputs and results of /v1 (as in the API reference at https://sealgate.jp/en/docs). Times are ISO 8601 strings.
 
 /** Options accepted by every method as the last argument. */
 export interface RequestOptions {
@@ -155,6 +155,17 @@ export interface UserRevokeResult {
   revoked: number;
 }
 
+export interface UserUpdateParams {
+  /** 1 to 64 characters. */
+  display_name: string;
+}
+
+export interface User {
+  end_user_id: string;
+  external_id: string;
+  display_name: string;
+}
+
 export interface UserDeleteResult {
   end_user_id: string;
   deleted: true;
@@ -208,11 +219,13 @@ export type AuditEvent =
   | 'credential.revoked'
   | 'credential.renamed'
   | 'user.revoked'
+  | 'user.updated'
   | 'user.deleted'
   | 'recovery.issued'
   | 'recovery.used'
   | 'app.updated'
   | 'api_key.created'
+  | 'api_key.renamed'
   | 'api_key.revoked';
 
 export interface AuditListParams {

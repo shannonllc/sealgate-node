@@ -63,6 +63,7 @@ const json =
 
 ```ts
 const { data } = await sg.users.listCredentials('user-123'); // revoked ones have revoked_at
+await sg.users.update('user-123', { display_name: 'taro' }); // the stored display name
 await sg.users.renameCredential('user-123', 'crd_...', { name: 'MacBook' });
 await sg.credentials.revoke('crd_...'); // one passkey
 await sg.users.revoke('user-123'); // every passkey of the user (account takeover)
@@ -102,6 +103,7 @@ switch (event.type) {
 | `credential.revoked` | `{ end_user_id, credential_id }` |
 | `credential.renamed` | `{ end_user_id, credential_id }` |
 | `user.revoked` | `{ end_user_id, revoked }` |
+| `user.updated` | `{ end_user_id }` |
 | `user.deleted` | `{ end_user_id, credentials_deleted }` |
 | `recovery.issued` | `{ external_id, reason }` |
 
@@ -127,6 +129,7 @@ app.post('/webhooks/sealgate', express.raw({ type: 'application/json' }), async 
 | `login.options({ external_id? })` | `POST /v1/login/options` |
 | `login.verify({ challenge_id, response })` | `POST /v1/login/verify` |
 | `users.listCredentials(externalId)` | `GET /v1/users/:external_id/credentials` |
+| `users.update(externalId, { display_name })` | `PATCH /v1/users/:external_id` |
 | `users.renameCredential(externalId, credentialId, { name })` | `PATCH /v1/users/:external_id/credentials/:id` |
 | `users.revoke(externalId)` | `POST /v1/users/:external_id/revoke` |
 | `users.delete(externalId)` | `DELETE /v1/users/:external_id` |
@@ -164,6 +167,6 @@ Every error extends `SealGateError` and has `status`, `code` (the API error code
 
 ## Links
 
-- API reference: https://sealgate.jp/docs
+- API reference: https://sealgate.jp/en/docs
 - Changelog: [CHANGELOG.md](./CHANGELOG.md)
 - License: MIT

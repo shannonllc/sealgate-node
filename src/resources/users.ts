@@ -4,8 +4,10 @@ import type {
   CredentialList,
   CredentialRenameParams,
   RequestOptions,
+  User,
   UserDeleteResult,
   UserRevokeResult,
+  UserUpdateParams,
 } from '../types';
 import { id } from './path';
 
@@ -18,6 +20,17 @@ export class Users {
   listCredentials(externalId: string, options?: RequestOptions): Promise<CredentialList> {
     return this.http.request(
       { method: 'GET', path: `/v1/users/${id(externalId)}/credentials`, idempotent: true },
+      options,
+    );
+  }
+
+  /**
+   * Changes the display name SealGate stores for the user. Registering more passkeys does not change it.
+   * The name already saved with passkeys on the user's devices does not change. 404 when the user does not exist.
+   */
+  update(externalId: string, params: UserUpdateParams, options?: RequestOptions): Promise<User> {
+    return this.http.request(
+      { method: 'PATCH', path: `/v1/users/${id(externalId)}`, body: params, idempotent: true },
       options,
     );
   }

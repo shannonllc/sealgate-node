@@ -29,6 +29,8 @@ export type CredentialRenamedEvent = Base<
   { end_user_id: string; credential_id: string }
 >;
 export type UserRevokedEvent = Base<'user.revoked', { end_user_id: string; revoked: number }>;
+/** The new display name is not included: read it from the user list. */
+export type UserUpdatedEvent = Base<'user.updated', { end_user_id: string }>;
 export type UserDeletedEvent = Base<
   'user.deleted',
   { end_user_id: string; credentials_deleted: number }
@@ -46,6 +48,7 @@ export type SealGateEvent =
   | CredentialRevokedEvent
   | CredentialRenamedEvent
   | UserRevokedEvent
+  | UserUpdatedEvent
   | UserDeletedEvent
   | RecoveryIssuedEvent;
 

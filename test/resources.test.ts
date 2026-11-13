@@ -96,6 +96,20 @@ describe('users', () => {
     });
   });
 
+  it('update', async () => {
+    const { sg, last } = setup(200, {
+      end_user_id: 'eu_1',
+      external_id: 'u1',
+      display_name: 'taro',
+    });
+    expect((await sg.users.update('u1', { display_name: 'taro' })).display_name).toBe('taro');
+    expect(req(last())).toEqual({
+      method: 'PATCH',
+      path: '/v1/users/u1',
+      body: { display_name: 'taro' },
+    });
+  });
+
   it('revoke and delete', async () => {
     const { sg, last } = setup(200, { end_user_id: 'eu_1', revoked: 2 });
     expect((await sg.users.revoke('u1')).revoked).toBe(2);
