@@ -3,6 +3,7 @@ import type {
   Credential,
   CredentialList,
   CredentialRenameParams,
+  CredentialRevokeResult,
   RequestOptions,
   User,
   UserDeleteResult,
@@ -47,6 +48,22 @@ export class Users {
         method: 'PATCH',
         path: `/v1/users/${id(externalId)}/credentials/${id(credentialId)}`,
         body: params,
+        idempotent: true,
+      },
+      options,
+    );
+  }
+
+  /** Revokes one of the user's passkeys. 404 when it is already revoked or belongs to another user. */
+  revokeCredential(
+    externalId: string,
+    credentialId: string,
+    options?: RequestOptions,
+  ): Promise<CredentialRevokeResult> {
+    return this.http.request(
+      {
+        method: 'DELETE',
+        path: `/v1/users/${id(externalId)}/credentials/${id(credentialId)}`,
         idempotent: true,
       },
       options,

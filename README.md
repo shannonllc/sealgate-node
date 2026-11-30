@@ -65,6 +65,7 @@ const json =
 const { data } = await sg.users.listCredentials('user-123'); // revoked ones have revoked_at
 await sg.users.update('user-123', { display_name: 'taro' }); // the stored display name
 await sg.users.renameCredential('user-123', 'crd_...', { name: 'MacBook' });
+await sg.users.revokeCredential('user-123', 'crd_...'); // 404 unless the passkey is this user's
 await sg.credentials.revoke('crd_...'); // one passkey
 await sg.users.revoke('user-123'); // every passkey of the user (account takeover)
 await sg.users.delete('user-123'); // the user and their passkeys; cannot be undone
@@ -131,6 +132,7 @@ app.post('/webhooks/sealgate', express.raw({ type: 'application/json' }), async 
 | `users.listCredentials(externalId)` | `GET /v1/users/:external_id/credentials` |
 | `users.update(externalId, { display_name })` | `PATCH /v1/users/:external_id` |
 | `users.renameCredential(externalId, credentialId, { name })` | `PATCH /v1/users/:external_id/credentials/:id` |
+| `users.revokeCredential(externalId, credentialId)` | `DELETE /v1/users/:external_id/credentials/:id` |
 | `users.revoke(externalId)` | `POST /v1/users/:external_id/revoke` |
 | `users.delete(externalId)` | `DELETE /v1/users/:external_id` |
 | `credentials.rename(credentialId, { name })` | `PATCH /v1/credentials/:id` |

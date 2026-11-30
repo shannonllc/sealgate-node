@@ -1,6 +1,6 @@
 {
   "name": "sealgate-server",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Server SDK for SealGate: passkey registration and login, users and passkeys, recovery, audit log and stats, and webhook verification.",
   "keywords": [
     "sealgate",

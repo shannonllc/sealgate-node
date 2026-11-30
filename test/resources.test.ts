@@ -110,6 +110,19 @@ describe('users', () => {
     });
   });
 
+  it('revokeCredential', async () => {
+    const { sg, last } = setup(200, {
+      credential_id: 'crd_1',
+      revoked_at: '2026-11-30T00:00:00.000Z',
+    });
+    expect((await sg.users.revokeCredential('u1', 'crd_1')).credential_id).toBe('crd_1');
+    expect(req(last())).toEqual({
+      method: 'DELETE',
+      path: '/v1/users/u1/credentials/crd_1',
+      body: undefined,
+    });
+  });
+
   it('revoke and delete', async () => {
     const { sg, last } = setup(200, { end_user_id: 'eu_1', revoked: 2 });
     expect((await sg.users.revoke('u1')).revoked).toBe(2);

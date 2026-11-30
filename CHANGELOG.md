@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-11-30)
+
+- `users.revokeCredential`: revoke one passkey of a given user (`DELETE /v1/users/:external_id/credentials/:id`). 404 when the passkey belongs to another user.
+
 ## 0.2.0 (2026-11-13)
 
 - `users.update`: change the display name SealGate stores for a user (`PATCH /v1/users/:external_id`). Registering more passkeys does not change it.
